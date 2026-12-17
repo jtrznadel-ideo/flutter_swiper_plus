@@ -404,7 +404,9 @@ class _TransformerPageViewState extends State<TransformerPageView> {
         _transformer == null ? _buildItemNormal : _buildItem;
     Widget child = new PageView.builder(
       itemBuilder: builder,
-      itemCount: _pageController.getRealItemCount(),
+      itemCount: _pageController.loop && widget.itemCount > 0
+        ? null
+        : _pageController.getRealItemCount(),
       onPageChanged: _onIndexChanged,
       controller: _pageController,
       scrollDirection: widget.scrollDirection,
